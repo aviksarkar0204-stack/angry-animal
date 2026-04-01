@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://b082vjmm4xbmu"]
+
+[ext_resource type="Texture2D" uid="uid://dtrdg7kevyhm4" path="res://assets/scene/waterTop_high.png" id="1_1opkm"]
+[ext_resource type="Script" uid="uid://bpv63i4ymbuby" path="res://Script/water.gd" id="1_yvuex"]
+[ext_resource type="AudioStream" uid="uid://dkiis3gtbahrw" path="res://assets/audio/splash.ogg" id="3_p8led"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bektn"]
+size = Vector2(1284.5, 108.5)
+
+[node name="Water" type="Area2D"]
+z_index = 1
+script = ExtResource("1_yvuex")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(645, 655)
+scale = Vector2(1.0078125, 1)
+texture = ExtResource("1_1opkm")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 127)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(641.75, 665.25)
+shape = SubResource("RectangleShape2D_bektn")
+
+[node name="WaterSplash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_p8led")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

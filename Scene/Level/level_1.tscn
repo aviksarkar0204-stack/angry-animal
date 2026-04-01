@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cskk46frdh4is"]
+
+[ext_resource type="PackedScene" uid="uid://p8gau0ig2jtt" path="res://Scene/Level/LevelBase.tscn" id="1_uadcu"]
+[ext_resource type="PackedScene" uid="uid://capdeah5wqlmu" path="res://Scene/cup.tscn" id="2_xdehu"]
+
+[node name="Level1" instance=ExtResource("1_uadcu")]
+
+[node name="CUP" parent="." index="4" instance=ExtResource("2_xdehu")]
+position = Vector2(415, 474)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionPolygon2D" parent="CUP" index="1"]
+polygon = PackedVector2Array(-108, 24, -110, -4, -104, -8, -108, -14, -108, -26, -108, -34, -108, -56, -100, -62, -106, -70, -108, -96, -44, -36, -18, -34, -10, -26, -2, -34, 40, -34, 106, -98, 108, -70, 100, -64, 106, -58, 108, -32, 110, -2, 110, 28, 102, 34, 88, 34, 46, 34, 42, 30, 40, 34, -90, 32, -106, 32)
+
+[node name="CUP2" parent="." index="5" instance=ExtResource("2_xdehu")]
+position = Vector2(686, 326)
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionPolygon2D" parent="CUP2" index="1"]
+polygon = PackedVector2Array(-108, 24, -110, -4, -104, -8, -108, -14, -108, -26, -108, -34, -108, -56, -100, -62, -106, -70, -108, -96, -44, -36, -18, -34, -10, -26, -2, -34, 40, -34, 106, -98, 108, -70, 100, -64, 106, -58, 108, -32, 110, -2, 110, 28, 102, 34, 88, 34, 46, 34, 42, 30, 40, 34, -90, 32, -106, 32)
+
+[editable path="CUP"]
+[editable path="CUP2"]

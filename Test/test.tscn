@@ -1,0 +1,129 @@
+[gd_scene load_steps=13 format=3 uid="uid://ysrufgacf557"]
+
+[ext_resource type="Texture2D" uid="uid://cniuklm78eer1" path="res://assets/env/elementStone025.png" id="1_yfa23"]
+[ext_resource type="Texture2D" uid="uid://3tacoadgkifx" path="res://assets/player/parrot.png" id="2_lxp54"]
+[ext_resource type="Texture2D" uid="uid://cutay342ncifi" path="res://assets/env/elementWood015.png" id="3_jda1s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxp54"]
+size = Vector2(28, 705)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wbqg2"]
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jda1s"]
+size = Vector2(1264.5, 36.99994)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jda1s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jda1s"]
+radius = 45.044422
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1ihti"]
+bounce = 2.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_su4bj"]
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ihti"]
+size = Vector2(747, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_su4bj"]
+radius = 26.076809
+
+[node name="Test" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(13.999998, 360.75)
+scale = Vector2(0.5, 3.220454)
+texture = ExtResource("1_yfa23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(13, 357.5)
+shape = SubResource("RectangleShape2D_lxp54")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(1246, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2"]
+position = Vector2(13.999998, 360.75)
+scale = Vector2(0.5, 3.220454)
+texture = ExtResource("1_yfa23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(13, 357.5)
+shape = SubResource("RectangleShape2D_lxp54")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(717, 0)
+rotation = 1.5707964
+physics_material_override = SubResource("PhysicsMaterial_wbqg2")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3"]
+position = Vector2(695, 79.64279)
+scale = Vector2(0.5, 5.7759733)
+texture = ExtResource("1_yfa23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(693.0002, 84.24988)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_jda1s")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+position = Vector2(446, 163)
+physics_material_override = SubResource("PhysicsMaterial_jda1s")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_lxp54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+shape = SubResource("CircleShape2D_jda1s")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="."]
+position = Vector2(297, 163)
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_1ihti")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D2"]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_lxp54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2"]
+shape = SubResource("CircleShape2D_jda1s")
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="."]
+position = Vector2(163, 152)
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_su4bj")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3"]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_lxp54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3"]
+shape = SubResource("CircleShape2D_jda1s")
+
+[node name="plank" type="RigidBody2D" parent="."]
+position = Vector2(139, 150)
+
+[node name="Sprite2D" type="Sprite2D" parent="plank"]
+position = Vector2(733, 451)
+scale = Vector2(3.4181821, 0.41428575)
+texture = ExtResource("3_jda1s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="plank"]
+position = Vector2(735, 449)
+shape = SubResource("RectangleShape2D_1ihti")
+
+[node name="pivot" type="RigidBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="pivot"]
+position = Vector2(687, 647)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_lxp54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pivot"]
+position = Vector2(686, 647)
+shape = SubResource("CircleShape2D_su4bj")

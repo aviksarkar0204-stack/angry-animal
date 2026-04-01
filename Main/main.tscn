@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3 uid="uid://cxsucghti0puq"]
+
+[ext_resource type="Script" uid="uid://cfdyp3g5q4fpq" path="res://Script/main.gd" id="1_k3v36"]
+[ext_resource type="Texture2D" uid="uid://ckngvp0c0s7q8" path="res://assets/env/MainBG.png" id="1_yh5la"]
+[ext_resource type="PackedScene" uid="uid://jj5eaa4ll0i8" path="res://User Interface/LevelButton.tscn" id="2_qvhan"]
+[ext_resource type="FontFile" uid="uid://bl6teak78ccg" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="3_eunhr"]
+[ext_resource type="AudioStream" uid="uid://douv0olx0wv54" path="res://assets/audio/birdsong.wav" id="4_eunhr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k3v36"]
+font = ExtResource("3_eunhr")
+font_size = 90
+font_color = Color(4.813075e-07, 0.66186184, 0.08786959, 1)
+outline_size = 17
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_k3v36")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 1.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_yh5la")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 92
+
+[node name="TextureButton" parent="MarginContainer/HBoxContainer" instance=ExtResource("2_qvhan")]
+layout_mode = 2
+
+[node name="LevelLabel" parent="MarginContainer/HBoxContainer/TextureButton/MarginContainer/VBoxContainer" index="0"]
+text = "1"
+
+[node name="TextureButton2" parent="MarginContainer/HBoxContainer" instance=ExtResource("2_qvhan")]
+layout_mode = 2
+level_number = "2"
+
+[node name="LevelLabel" parent="MarginContainer/HBoxContainer/TextureButton2/MarginContainer/VBoxContainer" index="0"]
+text = "2"
+
+[node name="TextureButton3" parent="MarginContainer/HBoxContainer" instance=ExtResource("2_qvhan")]
+layout_mode = 2
+level_number = "3"
+
+[node name="MarginContainer2" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 50
+
+[node name="Label" type="Label" parent="MarginContainer2"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Angry Animal"
+label_settings = SubResource("LabelSettings_k3v36")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_eunhr")
+autoplay = true
+
+[editable path="MarginContainer/HBoxContainer/TextureButton"]
+[editable path="MarginContainer/HBoxContainer/TextureButton2"]
+[editable path="MarginContainer/HBoxContainer/TextureButton3"]

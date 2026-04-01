@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://jj5eaa4ll0i8"]
+
+[ext_resource type="Texture2D" uid="uid://d1sg66586mnis" path="res://assets/ui/panel_beige.png" id="1_nboxu"]
+[ext_resource type="LabelSettings" uid="uid://dbakh6tkp7sfb" path="res://Resources/game_ui_button.tres" id="2_fwov7"]
+[ext_resource type="Script" uid="uid://b0eq2ojh26viu" path="res://Script/level_button.gd" id="2_hhpuc"]
+[ext_resource type="LabelSettings" uid="uid://du3fdt6t6h067" path="res://Resources/new_label_settings_24.tres" id="3_hhpuc"]
+
+[node name="TextureButton" type="TextureButton"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("1_nboxu")
+script = ExtResource("2_hhpuc")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "3"
+label_settings = ExtResource("2_fwov7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "999"
+label_settings = ExtResource("3_hhpuc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
